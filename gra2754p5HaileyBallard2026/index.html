@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Drag-And-Drop Game | Hailey Ballard, 2026</title>
+<script>
+function allowDrop(ev) {
+  ev.preventDefault();
+}
+
+function drag(ev) {
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function drop(ev) {
+  ev.preventDefault();
+  var data = ev.dataTransfer.getData("text");
+  ev.target.appendChild(document.getElementById(data));
+}
+</script>
+<style type="text/css">
+body {
+    margin: 0;
+}
+wrapper {
+    width: 1000px;
+    margin: auto;
+    background-color: lightcoral;
+    display: grid;
+    grid-template-columns: 49% 49%;
+    gap: 16px;
+    padding: 16px;
+}
+div {
+   height: 200px;
+    background-color: lightblue;
+}
+	img {
+    width: 100%;
+    height: auto;
+	}
+	#wrapper {
+  width: 900px;
+  margin: auto;
+  background-color: transparent; /* Removes the giant salmon rectangle */
+  display: grid;
+  grid-template-columns: 480px 1fr 1fr; /* 1 large character column, 2 item columns */
+  grid-template-rows: 230px 230px;      /* 2 rows */
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+#drop2, #drop3, #drop4, #drop5  {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+	#wrapper {
+  width: 900px;
+  margin: auto;
+  background-color: transparent; 
+  display: grid;
+	grid-template-columns: 1fr 140px;
+	grid-template-rows: repeat(4, 110px);
+		gap: 15px;
+		box-sizing: border-box
+padding: 16px;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: 460px 1fr 1fr; /* Character box + 2 columns of items */
+  grid-template-rows: 230px 230px;      /* 2 rows */
+  gap: 20px;
+}
+
+/* Make the blue stage stretch across both rows */
+#drop1 {
+  grid-column: 1;
+  grid-row: span 4;           
+  background-color: #aed1ea; 
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Individual item slots */
+#drop2, #drop3, #drop4, #drop5 {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* 3. Image sizing so items don't stretch */
+img {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+}
+.title {
+  color: #4a77d4; /* Bold periwinkle blue */
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}	
+</style>
+<h1 class="title">Dress up Hachiware</h1>
+	</head>
+
+<body>
+<wrapper>
+  <div id="drop1" ondrop="drop(event)" ondragover="allowDrop(event)"><img src="hachiware.png" alt="" width="88" height="31" id="drag1" draggable="true" ondragstart="drag(event)"></div>
+  <div id="drop2" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+  <div id="drop3" ondrop="drop(event)" ondragover="allowDrop(event)"><img src="camra.png" alt="" width="88" height="31" id="drag2" draggable="true" ondragstart="drag(event)"></div>
+  <div id="drop4" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="drop5" ondrop="drop(event)" ondragover="allowDrop(event)"><img src="flower.png" alt="" width="88" height="31" id="drag3" draggable="true" ondragstart="drag(event)"></div>
+	<div id="drop6" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+</wrapper>
+</body>
+</html>
